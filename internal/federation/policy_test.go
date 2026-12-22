@@ -412,20 +412,20 @@ func TestOpenIDClientMetadataPolicy_UnmarshalJSON_CustomAttributes(t *testing.T)
 
 func TestMetadataPolicy_ObjectValuesInCustomAttribute(t *testing.T) {
 	// Given.
-	var high, low metadataPolicy
-	if err := json.Unmarshal([]byte(`{"openid_relying_party":{"x_custom":{"add":[{"a":1}],"subset_of":[{"a":1},"b","c"]}}}`), &high); err != nil {
+	var high, low openIDClientMetadataPolicy
+	if err := json.Unmarshal([]byte(`{"x_custom":{"add":[{"a":1}],"subset_of":[{"a":1},"b","c"]}}`), &high); err != nil {
 		t.Fatal(err)
 	}
-	if err := json.Unmarshal([]byte(`{"openid_relying_party":{"x_custom":{"add":["b"]}}}`), &low); err != nil {
+	if err := json.Unmarshal([]byte(`{"x_custom":{"add":["b"]}}`), &low); err != nil {
 		t.Fatal(err)
 	}
 
 	// When.
-	policy, err := metadataPolicy{}.Merge(high)
+	policy, err := metadataPolicy{}.Merge(metadataPolicy{OpenIDClient: &high})
 	if err != nil {
 		t.Fatal(err)
 	}
-	policy, err = policy.Merge(low)
+	policy, err = policy.Merge(metadataPolicy{OpenIDClient: &low})
 	if err != nil {
 		t.Fatal(err)
 	}

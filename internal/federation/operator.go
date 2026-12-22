@@ -579,7 +579,10 @@ func sliceKey(v any) any {
 	if v == nil || reflect.TypeOf(v).Comparable() {
 		return v
 	}
-	b, _ := json.Marshal(v)
+	b, err := json.Marshal(v)
+	if err != nil {
+		return jsonKey(fmt.Sprintf("%#v", v))
+	}
 	return jsonKey(b)
 }
 
